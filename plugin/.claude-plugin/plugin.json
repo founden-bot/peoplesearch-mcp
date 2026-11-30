@@ -1,0 +1,14 @@
+{
+  "name": "peoplesearch",
+  "description": "Find verified work emails for a whole list of people (names and companies, or LinkedIn links), verify lists of addresses, and build lead lists from a plain-English description, with the PeopleSearch.im MCP server.",
+  "version": "1.4.0",
+  "author": {
+    "name": "PeopleSearch.im",
+    "email": "hello@peoplesearch.im",
+    "url": "https://peoplesearch.im"
+  },
+  "homepage": "https://peoplesearch.im/mcp/bulk-email-finder",
+  "repository": "https://github.com/founden-bot/peoplesearch-mcp",
+  "license": "MIT",
+  "keywords": ["email finder", "bulk email finder", "lead generation", "people search", "linkedin", "email verification", "mcp"]
+}
