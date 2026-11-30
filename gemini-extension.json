@@ -4,7 +4,8 @@
   "description": "Verified work emails for a person or a whole list (25 per call), email verification (50 per call), people search in plain English and LinkedIn lookups, from PeopleSearch.im.",
   "mcpServers": {
     "peoplesearch": {
-      "httpUrl": "https://peoplesearch.im/api/mcp"
+      "type": "http",
+      "url": "https://peoplesearch.im/api/mcp"
     }
   },
   "contextFileName": "GEMINI.md"
