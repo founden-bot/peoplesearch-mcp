@@ -47,6 +47,16 @@ const TOOLS = [
     description: "Find and verify the professional (work) email of a person you can name: first name, last name and their company (its domain is most exact). 2 credits, refunded if no email is found.",
     inputSchema: S({ first_name: str("First name."), last_name: str("Last name."), domain_or_company: str("The company's domain (most exact, e.g. stripe.com) or its name.") }, ["first_name", "last_name", "domain_or_company"]),
     rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "work-email-finder", input: { firstname: a.first_name, lastname: a.last_name, domainOrCompany: a.domain_or_company } } }) },
+  { name: "find_work_emails", title: "Find work emails for a list of people",
+    description: "Find and verify the work emails of a whole list of people in one call (a lead list, candidates, attendees, a CRM export): up to 25 people, each as first name, last name and company (its domain is most exact) or as their LinkedIn profile URL. Answers every person in the order given with their email and confidence, or why none was found. 2 credits per email found by name, 3 from a LinkedIn URL; people with no email found cost nothing, and a person listed twice is looked up once.",
+    inputSchema: S({ people: { type: "array", minItems: 1, maxItems: 25, description: "1-25 people, each {first_name, last_name, company_or_domain} or {linkedin_url}.",
+      items: S({ first_name: str("First name (a full name also works when last_name is empty)."), last_name: str("Last name."), company_or_domain: str("The company's domain (most exact, e.g. stripe.com) or its name."), linkedin_url: str("Their LinkedIn profile URL, instead of name and company.") }, []) } }, ["people"]),
+    // Run by the remote server's own tool (one implementation: the same lookups, charges and refunds as find_work_email).
+    remote: true },
+  { name: "verify_emails", title: "Verify a list of email addresses",
+    description: "Check up to 50 email addresses in one call before sending (format, the domain's mail servers, then the mailbox itself, without sending). Answers every address in order with verdict (deliverable, undeliverable, risky, unknown) and reason. 1 credit per mailbox check; malformed addresses and domains that take no email are free, unknowns refunded, a repeat checked once.",
+    inputSchema: S({ emails: { type: "array", minItems: 1, maxItems: 50, items: { type: "string" }, description: "1-50 email addresses." } }, ["emails"]),
+    remote: true },
   { name: "verify_email", title: "Verify an email address",
     description: "Check whether an email exists and is safe to send to, without sending. 1 credit, refunded if no verdict.",
     inputSchema: S({ email: str("The email to verify.") }, ["email"]),
@@ -96,6 +106,7 @@ async function callRest(tool, args) {
   if (!API_KEY) {
     return { content: [{ type: "text", text: "Set PEOPLESEARCH_API_KEY to your key from https://peoplesearch.im/developers." }], isError: true };
   }
+  if (tool.remote) return callRemote(tool, args);
   const { method, path, body } = tool.rest(args || {});
   let res, data;
   try {
@@ -121,6 +132,30 @@ async function callRest(tool, args) {
   };
 }
 
+/** A tool the remote MCP server runs itself (https://peoplesearch.im/api/mcp, the same key as a Bearer). */
+async function callRemote(tool, args) {
+  let res, text;
+  try {
+    res = await fetch(BASE + "/api/mcp", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: tool.name, arguments: args || {} } }),
+    });
+    text = await res.text();
+  } catch (e) {
+    return { content: [{ type: "text", text: `Request to PeopleSearch.im failed: ${e && e.message ? e.message : "network error"}.` }], isError: true };
+  }
+  if (res.status === 401) return { content: [{ type: "text", text: "Unauthorized: check PEOPLESEARCH_API_KEY." }], isError: true };
+  // A Streamable HTTP server may answer as an event stream: the JSON-RPC message is its data line.
+  const json = (res.headers.get("content-type") || "").includes("text/event-stream")
+    ? (text.split("\n").find((l) => l.startsWith("data:")) || "").slice(5).trim()
+    : text;
+  let msg;
+  try { msg = JSON.parse(json); } catch { return { content: [{ type: "text", text: `Unexpected answer from PeopleSearch.im (HTTP ${res.status}).` }], isError: true }; }
+  if (msg.error) return { content: [{ type: "text", text: msg.error.message || "The call failed." }], isError: true };
+  return msg.result;
+}
+
 async function handle(msg) {
   if (!msg || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") return rpcError(msg && msg.id, -32600, "Invalid Request");
   const isNotification = msg.method.startsWith("notifications/") || !("id" in msg) || msg.id === undefined;
@@ -133,7 +168,7 @@ async function handle(msg) {
       return ok(id, {
         protocolVersion: version,
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.3.0" },
+        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.4.0" },
         instructions: "PeopleSearch.im people-data tools. Searching is free; reveals and lookups cost credits (most 1, refunded when nothing is found). Set PEOPLESEARCH_API_KEY from https://peoplesearch.im/developers.",
       });
     }
