@@ -4,8 +4,11 @@
 
 Give your AI agent [PeopleSearch.im](https://peoplesearch.im/mcp?utm_source=github&utm_medium=readme&utm_campaign=mcp-repo):
 search a global professional database in plain English, reveal full profiles, and fetch verified
-professional (work) emails, plus email verification, reverse email lookup, LinkedIn lookups, and company
-lookups. Searching is free; most lookups cost 1 credit and are refunded automatically when nothing is found.
+professional (work) emails for one person or a whole list (paste a lead list, a candidate list or a CRM
+export into the chat and `find_work_emails` answers up to 25 people per call), plus email verification
+(one address or a list of 50 with `verify_emails`),
+reverse email lookup, LinkedIn lookups, and company lookups. Searching is free; lookups are refunded
+automatically when nothing is found.
 
 Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io) as `im.peoplesearch/email-finder`.
 
@@ -26,7 +29,14 @@ connector (choose OAuth).
 
 **Claude:** add the URL above as a custom connector (Settings > Connectors).
 
-**Claude Code:**
+**Claude Code:** install the plugin, which adds the server and a skill for working through a whole list of people
+or addresses (a CSV, a CRM export, pasted rows):
+
+```
+/plugin install peoplesearch --marketplace founden-bot/peoplesearch-mcp
+```
+
+or add the server alone:
 
 ```bash
 claude mcp add --transport http peoplesearch https://peoplesearch.im/api/mcp
@@ -113,7 +123,9 @@ Or clone the repository and run `node index.mjs` with `PEOPLESEARCH_API_KEY` set
 | `find_people` | Search and unlock a batch of people in one charge | 1 credit per person unlocked |
 | `fetch_email` | Verified work email for an unlocked person | 1 credit (refunded if none) |
 | `find_work_email` | A named person's verified work email from their name and company | 2 credits (refunded if none) |
+| `find_work_emails` | Verified work emails for a list of up to 25 people (names and companies, or LinkedIn URLs) in one call | 2 credits per email found (3 from a LinkedIn URL); none found costs nothing |
 | `find_email_from_linkedin` | The verified work email behind a LinkedIn profile URL | 3 credits (refunded if none) |
+| `verify_emails` | Check a list of up to 50 addresses in one call | 1 credit per mailbox checked (free for malformed or no-mail domains, unknowns refunded) |
 | `verify_email` | Check whether an address exists and is safe to send to | 1 credit (refunded if no verdict) |
 | `find_company_emails` | Role-based addresses (sales@, support@...) for a company | 2 credits (refunded if none) |
 | `find_linkedin_profile` | A person's LinkedIn URL from their name | 2 credits (refunded if no match) |
