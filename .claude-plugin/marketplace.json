@@ -1,0 +1,15 @@
+{
+  "name": "peoplesearch-im",
+  "description": "PeopleSearch.im for Claude Code: find people, LinkedIn profiles and verified work emails, for one person or a whole list.",
+  "owner": {
+    "name": "PeopleSearch.im",
+    "email": "hello@peoplesearch.im"
+  },
+  "plugins": [
+    {
+      "name": "peoplesearch",
+      "source": "./plugin",
+      "description": "Find verified work emails for a whole list of people (names and companies, or LinkedIn links), verify lists of addresses, and build lead lists from a plain-English description."
+    }
+  ]
+}
