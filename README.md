@@ -29,6 +29,14 @@ connector (choose OAuth).
 
 **Claude:** add the URL above as a custom connector (Settings > Connectors).
 
+**Gemini CLI:** install the extension, which adds the server and the instructions for working through a list:
+
+```
+gemini extensions install https://github.com/founden-bot/peoplesearch-mcp
+```
+
+Then run `/mcp auth peoplesearch` once to sign in when a tool asks for an account.
+
 **Claude Code:** install the plugin, which adds the server and a skill for working through a whole list of people
 or addresses (a CSV, a CRM export, pasted rows):
 
