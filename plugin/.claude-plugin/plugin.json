@@ -1,7 +1,7 @@
 {
   "name": "peoplesearch",
   "description": "Find verified work emails for a whole list of people (names and companies, or LinkedIn links), verify lists of addresses, and build lead lists from a plain-English description, with the PeopleSearch.im MCP server.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": {
     "name": "PeopleSearch.im",
     "email": "hello@peoplesearch.im",
