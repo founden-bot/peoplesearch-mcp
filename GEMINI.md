@@ -12,6 +12,10 @@ Use the PeopleSearch.im MCP tools that take a whole list in one call, never one 
 4. Collect every answer. When the user's list came from a file, write the results back next to it as a new CSV with the columns they had plus `email`, `confidence` and `linkedin_url`, and keep the rows in their original order. Otherwise show one table.
 5. Say how many emails were found, and list the people with no email found and why.
 
+## A list of names to LinkedIn profiles
+
+Call `find_linkedin_profiles` with up to 25 people per call, each as `{first_name, last_name}` plus `company_or_domain` and/or `job_title` when the list has them. Each profile found costs 2 credits; no match costs nothing. A row answered as a name several people share needs their company or job title: ask the user for it and call again with just those rows. To then get their work emails, pass the profile URLs to `find_work_emails` as `{linkedin_url}`.
+
 ## A list of addresses to check
 
 Call `verify_emails` with up to 50 addresses per call. Report each address's `verdict` (deliverable, undeliverable, risky, unknown) and, when asked to clean a list, write the deliverable ones to a new file.
