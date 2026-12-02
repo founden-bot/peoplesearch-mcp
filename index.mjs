@@ -69,6 +69,11 @@ const TOOLS = [
     description: "Turn a professional email into the person behind it and their LinkedIn profile. 13 credits (the most expensive lookup), refunded if no match.",
     inputSchema: S({ email: str("The email to identify.") }, ["email"]),
     rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "reverse-email-lookup", input: { email: a.email } } }) },
+  { name: "find_linkedin_profiles", title: "Find LinkedIn profiles for a list of people",
+    description: "Find the LinkedIn profiles of a whole list of named people in one call: up to 25 people, each with first and last name plus their company (name or website) and/or job title when known. Answers every person in the order given with their profile URL, current title, company and location, or why none was found (a name several people share needs their company or job title). 2 credits per profile found; no confident match costs nothing, and a person listed twice is looked up once.",
+    inputSchema: S({ people: { type: "array", minItems: 1, maxItems: 25, description: "1-25 people, each {first_name, last_name} with company_or_domain and/or job_title when known.",
+      items: S({ first_name: str("First name (a full name also works when last_name is empty)."), last_name: str("Last name."), company_or_domain: str("Their company's name or website."), job_title: str("Their job title, which tells apart people who share a name.") }, []) } }, ["people"]),
+    remote: true },
   { name: "find_linkedin_profile", title: "Find a LinkedIn profile",
     description: "Find a person's LinkedIn URL from their name; add company/domain to disambiguate. 2 credits, refunded if no confident match.",
     inputSchema: S({ first_name: str("First name."), last_name: str("Last name."), company_or_domain: str("Optional company name or domain.") }, ["first_name", "last_name"]),
@@ -168,7 +173,7 @@ async function handle(msg) {
       return ok(id, {
         protocolVersion: version,
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.4.0" },
+        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.5.0" },
         instructions: "PeopleSearch.im people-data tools. Searching is free; reveals and lookups cost credits (most 1, refunded when nothing is found). Set PEOPLESEARCH_API_KEY from https://peoplesearch.im/developers.",
       });
     }
