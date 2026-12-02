@@ -137,6 +137,7 @@ Or clone the repository and run `node index.mjs` with `PEOPLESEARCH_API_KEY` set
 | `verify_email` | Check whether an address exists and is safe to send to | 1 credit (refunded if no verdict) |
 | `find_company_emails` | Role-based addresses (sales@, support@...) for a company | 2 credits (refunded if none) |
 | `find_linkedin_profile` | A person's LinkedIn URL from their name | 2 credits (refunded if no match) |
+| `find_linkedin_profiles` | LinkedIn profiles for a list of up to 25 names (with companies or job titles where known) in one call | 2 credits per profile found; no match costs nothing |
 | `lookup_linkedin_profile` | Structured data from a LinkedIn profile URL | 2 credits (refunded if none) |
 | `lookup_company` | Firmographics from a LinkedIn company URL | 1 credit (refunded if none) |
 | `reverse_email_lookup` | The person behind a professional email | 13 credits (refunded if no match) |
