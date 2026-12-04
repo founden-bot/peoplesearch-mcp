@@ -10,7 +10,11 @@ export into the chat and `find_work_emails` answers up to 25 people per call), p
 reverse email lookup, LinkedIn lookups, and company lookups. Searching is free; lookups are refunded
 automatically when nothing is found.
 
-Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io) as `im.peoplesearch/email-finder`.
+Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io) as `im.peoplesearch/email-finder` and on [Glama](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp).
+
+[![PeopleSearch.im MCP server](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp/badge.svg)](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp)
+
+Browse all 17 tools, check the server quality score, or test the server online using [MCP Inspector](https://glama.ai/mcp/inspector) from the [Glama MCP server listing](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp).
 
 ## Connect (remote server, recommended)
 
