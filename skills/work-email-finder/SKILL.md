@@ -21,8 +21,8 @@ Endpoint: `https://peoplesearch.im/api/mcp` (OAuth 2.1 or `Authorization: Bearer
 - Batch lookups: `find_work_emails` (25/call), `verify_emails` (50/call)
 
 ### 2. Zero-account pay-per-call HTTP 402 API (x402 on Base USDC & MPP on Tempo USDC.e)
-- `POST https://peoplesearch.im/api/pay/work-email` ($0.03) — name + company/domain to verified work email
-- `POST https://peoplesearch.im/api/pay/linkedin-email` ($0.05) — LinkedIn profile URL to verified work email
-- `POST https://peoplesearch.im/api/pay/email-verify` ($0.01) — live SMTP/MX deliverability check
+- `POST https://peoplesearch.im/api/pay/work-email` ($0.03): name + company/domain to verified work email
+- `POST https://peoplesearch.im/api/pay/linkedin-email` ($0.05): LinkedIn profile URL to verified work email
+- `POST https://peoplesearch.im/api/pay/email-verify` ($0.01): live SMTP/MX deliverability check
 
 Discovery: `https://peoplesearch.im/.well-known/x402` and `https://peoplesearch.im/openapi.json`.
