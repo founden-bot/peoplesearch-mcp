@@ -145,12 +145,28 @@ Or clone the repository and run `node index.mjs` with `PEOPLESEARCH_API_KEY` set
 Data comes from Icypeas, a B2B people-data provider. Emails are professional (work) addresses looked up
 live, not personal ones. A lookup can come back empty, and then the credit is refunded.
 
+## Pay per call without an account (x402 & MPP)
+
+Autonomous agents and scripts can call PeopleSearch.im per request with no signup or API key over HTTP 402 using **x402 (USDC on Base)** or **MPP (USDC.e on Tempo, gasless Stripe hosted fee payer)**. An unpaid `POST` answers `402` with both payment rails; pay and retry the request. Invalid parameters return `400` before any charge.
+
+| Endpoint | What it does | Price |
+| --- | --- | --- |
+| `POST https://peoplesearch.im/api/pay/people-search` | Plain-English or filtered B2B people search (up to 5 full profiles) | $0.03 |
+| `POST https://peoplesearch.im/api/pay/work-email` | Find and SMTP-verify a work email from name and company | $0.03 |
+| `POST https://peoplesearch.im/api/pay/linkedin-email` | Verified work email from a LinkedIn profile URL | $0.05 |
+| `POST https://peoplesearch.im/api/pay/linkedin-profile` | Find or enrich a structured LinkedIn profile | $0.05 |
+| `POST https://peoplesearch.im/api/pay/company-lookup` | Firmographics from a LinkedIn company URL | $0.02 |
+| `POST https://peoplesearch.im/api/pay/email-verify` | Live email deliverability verification | $0.01 |
+
+Discovery: `https://peoplesearch.im/.well-known/x402` and `https://peoplesearch.im/openapi.json` (includes `x-payment-info` and Bazaar schemas). Independently benchmarked at **92/100 accuracy** by Datacircle (#1 among plain-English people search APIs).
+
 ## Links
 
 - MCP setup guide: <https://peoplesearch.im/mcp?utm_source=github&utm_medium=readme&utm_campaign=mcp-repo>
-- Developer docs and API keys: <https://peoplesearch.im/developers?utm_source=github&utm_medium=readme&utm_campaign=mcp-repo>
+- Developer docs, API keys, and x402/MPP: <https://peoplesearch.im/developers?utm_source=github&utm_medium=readme&utm_campaign=mcp-repo>
 - Pricing: <https://peoplesearch.im/pricing?utm_source=github&utm_medium=readme&utm_campaign=mcp-repo>
 - OpenAPI spec: <https://peoplesearch.im/openapi.json>
+- x402 discovery: <https://peoplesearch.im/.well-known/x402>
 
 ## License
 
