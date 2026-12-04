@@ -18,8 +18,8 @@ Endpoint: `https://peoplesearch.im/api/mcp` (Streamable HTTP, OAuth 2.1 or `Auth
 
 ### 2. Zero-account pay-per-call HTTP 402 API (x402 on Base USDC & MPP on Tempo USDC.e)
 For autonomous agents with a USDC wallet (no signup or API key needed):
-- `POST https://peoplesearch.im/api/pay/people-search` ($0.03) — plain-English query or filters, returns up to 5 full profiles
-- `POST https://peoplesearch.im/api/pay/linkedin-profile` ($0.05) — enrich a LinkedIn profile
-- `POST https://peoplesearch.im/api/pay/company-lookup` ($0.02) — structured company details from a LinkedIn company URL
+- `POST https://peoplesearch.im/api/pay/people-search` ($0.03): plain-English query or filters, returns up to 5 full profiles
+- `POST https://peoplesearch.im/api/pay/linkedin-profile` ($0.05): enrich a LinkedIn profile
+- `POST https://peoplesearch.im/api/pay/company-lookup` ($0.02): structured company details from a LinkedIn company URL
 
 Discovery: `https://peoplesearch.im/.well-known/x402` and `https://peoplesearch.im/openapi.json`.
