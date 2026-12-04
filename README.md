@@ -48,6 +48,12 @@ or addresses (a CSV, a CRM export, pasted rows):
 /plugin install peoplesearch --marketplace founden-bot/peoplesearch-mcp
 ```
 
+**Agent Skills (Claude Code, Cursor, Codex, Windsurf, Cline, Gemini CLI):** install all three skills (`people-search`, `work-email-finder`, `find-emails-for-a-list`) in one command:
+
+```bash
+npx skills add founden-bot/peoplesearch-mcp
+```
+
 or add the server alone:
 
 ```bash
