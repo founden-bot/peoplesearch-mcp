@@ -26,7 +26,8 @@ https://peoplesearch.im/api/mcp
 
 Searching people and companies works without an account a few times a day. When your assistant needs a
 tool that spends credits, it asks you to sign in and approve the connection (OAuth), with no API key to
-copy. Your first search is free, then credit packs from $5, with no subscription.
+copy. Your first search is free, then one-time credit packs from $5 (never expire) or monthly rollover
+plans from $19/mo (unused credits roll over, cancel anytime).
 
 **ChatGPT:** install the PeopleSearch.im app from ChatGPT's app directory, or add the URL above as a custom
 connector (choose OAuth).
