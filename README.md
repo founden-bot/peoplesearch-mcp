@@ -175,6 +175,9 @@ Discovery: `https://peoplesearch.im/.well-known/x402` and `https://peoplesearch.
 - MCP setup guide: <https://peoplesearch.im/mcp?utm_source=github&utm_medium=readme&utm_campaign=mcp-repo>
 - Developer docs, API keys, and x402/MPP: <https://peoplesearch.im/developers?utm_source=github&utm_medium=readme&utm_campaign=mcp-repo>
 - Pricing: <https://peoplesearch.im/pricing?utm_source=github&utm_medium=readme&utm_campaign=mcp-repo>
+- Privacy Policy: <https://peoplesearch.im/legal/privacy>
+- Terms of Service: <https://peoplesearch.im/legal/terms>
+- Opt-out / Data removal: <https://peoplesearch.im/opt-out>
 - OpenAPI spec: <https://peoplesearch.im/openapi.json>
 - x402 discovery: <https://peoplesearch.im/.well-known/x402>
 

@@ -1,7 +1,7 @@
 {
   "name": "peoplesearch",
-  "description": "Find verified work emails for a whole list of people (names and companies, or LinkedIn links), verify lists of addresses, and build lead lists from a plain-English description, with the PeopleSearch.im MCP server.",
-  "version": "1.5.0",
+  "description": "B2B professional contact search and work-email verification for Claude, powered by PeopleSearch.im's remote MCP server. Look up verified business emails for a list of professionals, verify email deliverability, and build B2B prospect or recruiting lists from licensed business-contact data.",
+  "version": "1.5.1",
   "author": {
     "name": "PeopleSearch.im",
     "email": "hello@peoplesearch.im",
@@ -9,6 +9,7 @@
   },
   "homepage": "https://peoplesearch.im/mcp/bulk-email-finder",
   "repository": "https://github.com/founden-bot/peoplesearch-mcp",
+  "privacyPolicyUrl": "https://peoplesearch.im/legal/privacy",
   "license": "MIT",
-  "keywords": ["email finder", "bulk email finder", "lead generation", "people search", "linkedin", "email verification", "mcp"]
+  "keywords": ["email finder", "bulk email finder", "b2b", "people search", "email verification", "mcp"]
 }

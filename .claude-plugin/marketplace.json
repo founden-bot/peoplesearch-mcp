@@ -1,6 +1,6 @@
 {
   "name": "peoplesearch-im",
-  "description": "PeopleSearch.im for Claude Code: find people, LinkedIn profiles and verified work emails, for one person or a whole list.",
+  "description": "PeopleSearch.im for Claude: B2B professional contact search, verified corporate work emails, and email deliverability verification.",
   "owner": {
     "name": "PeopleSearch.im",
     "email": "hello@peoplesearch.im"
@@ -9,7 +9,7 @@
     {
       "name": "peoplesearch",
       "source": "./plugin",
-      "description": "Find verified work emails for a whole list of people (names and companies, or LinkedIn links), verify lists of addresses, and build lead lists from a plain-English description."
+      "description": "B2B professional contact search and work-email verification for Claude, powered by PeopleSearch.im's remote MCP server."
     }
   ]
 }
