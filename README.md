@@ -152,8 +152,11 @@ Or clone the repository and run `node index.mjs` with `PEOPLESEARCH_API_KEY` set
 | `lookup_company` | Firmographics from a LinkedIn company URL | 1 credit (refunded if none) |
 | `reverse_email_lookup` | The person behind a professional email | 13 credits (refunded if no match) |
 
-Data comes from Icypeas, a B2B people-data provider. Emails are professional (work) addresses looked up
-live, not personal ones. A lookup can come back empty, and then the credit is refunded.
+## Data sources, legal basis, and opt-out
+
+- **Data sources:** Professional directory data comes from **Icypeas**, a licensed B2B data provider, paired with live DNS MX and SMTP mail-server verification. Returned fields are strictly work-only business details (corporate work email address, name, job title, employer, company domain, city or country, and professional profile URL). A lookup with no match is refunded automatically.
+- **Legal basis:** PeopleSearch.im (operated by O-mega Enterprise, Inc.) processes B2B professional contact data on the legal basis of **legitimate interests** (GDPR Article 6(1)(f), UK GDPR Article 6(1)(f), and equivalent B2B data protection laws) for sales prospecting, recruiting, and commercial research.
+- **Opt-out and removal:** Any listed person can request immediate removal with no account required at <https://peoplesearch.im/opt-out> or by emailing `hello@peoplesearch.im`. Removals take effect immediately across the website, REST API, and MCP server.
 
 ## Pay per call without an account (x402 & MPP)
 

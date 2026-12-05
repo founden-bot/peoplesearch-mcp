@@ -1,7 +1,7 @@
 {
   "name": "peoplesearch",
-  "description": "B2B professional contact search and work-email verification for Claude, powered by PeopleSearch.im's remote MCP server. Look up verified business emails for a list of professionals, verify email deliverability, and build B2B prospect or recruiting lists from licensed business-contact data.",
-  "version": "1.5.1",
+  "description": "B2B professional contact search and work-email verification for Claude via PeopleSearch.im. Returns work-only fields (corporate work email, name, job title, employer, city or country, professional profile URL) from licensed B2B data provider Icypeas under GDPR Art. 6(1)(f) legitimate interests, with immediate opt-out at https://peoplesearch.im/opt-out.",
+  "version": "1.5.2",
   "author": {
     "name": "PeopleSearch.im",
     "email": "hello@peoplesearch.im",
