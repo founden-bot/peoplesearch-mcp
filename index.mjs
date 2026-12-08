@@ -137,28 +137,36 @@ async function callRest(tool, args) {
   };
 }
 
-/** A tool the remote MCP server runs itself (https://peoplesearch.im/api/mcp, the same key as a Bearer). */
-async function callRemote(tool, args) {
+/** One JSON-RPC call to the remote MCP server (https://peoplesearch.im/api/mcp, the same key as a Bearer). Answers
+ *  { result } or { error: { code, message } }, never throws. */
+async function remoteRpc(method, params) {
   let res, text;
   try {
     res = await fetch(BASE + "/api/mcp", {
       method: "POST",
-      headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: tool.name, arguments: args || {} } }),
+      headers: { ...(API_KEY ? { Authorization: `Bearer ${API_KEY}` } : {}), "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: params || {} }),
     });
     text = await res.text();
   } catch (e) {
-    return { content: [{ type: "text", text: `Request to PeopleSearch.im failed: ${e && e.message ? e.message : "network error"}.` }], isError: true };
+    return { error: { code: -32603, message: `Request to PeopleSearch.im failed: ${e && e.message ? e.message : "network error"}.` } };
   }
-  if (res.status === 401) return { content: [{ type: "text", text: "Unauthorized: check PEOPLESEARCH_API_KEY." }], isError: true };
+  if (res.status === 401) return { error: { code: -32001, message: "Unauthorized: check PEOPLESEARCH_API_KEY." } };
   // A Streamable HTTP server may answer as an event stream: the JSON-RPC message is its data line.
   const json = (res.headers.get("content-type") || "").includes("text/event-stream")
     ? (text.split("\n").find((l) => l.startsWith("data:")) || "").slice(5).trim()
     : text;
   let msg;
-  try { msg = JSON.parse(json); } catch { return { content: [{ type: "text", text: `Unexpected answer from PeopleSearch.im (HTTP ${res.status}).` }], isError: true }; }
-  if (msg.error) return { content: [{ type: "text", text: msg.error.message || "The call failed." }], isError: true };
-  return msg.result;
+  try { msg = JSON.parse(json); } catch { return { error: { code: -32603, message: `Unexpected answer from PeopleSearch.im (HTTP ${res.status}).` } }; }
+  if (msg.error) return { error: { code: msg.error.code ?? -32603, message: msg.error.message || "The call failed." } };
+  return { result: msg.result };
+}
+
+/** A tool the remote MCP server runs itself. */
+async function callRemote(tool, args) {
+  const answer = await remoteRpc("tools/call", { name: tool.name, arguments: args || {} });
+  if (answer.error) return { content: [{ type: "text", text: answer.error.message }], isError: true };
+  return answer.result;
 }
 
 async function handle(msg) {
@@ -172,8 +180,8 @@ async function handle(msg) {
       const version = PROTOCOL_VERSIONS.includes(requested) ? requested : PROTOCOL_VERSIONS[0];
       return ok(id, {
         protocolVersion: version,
-        capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.5.1" },
+        capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } },
+        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.6.0" },
         instructions: "PeopleSearch.im people-data tools. Searching is free; reveals and lookups cost credits (most 1, refunded when nothing is found). Set PEOPLESEARCH_API_KEY from https://peoplesearch.im/developers.",
       });
     }
@@ -187,7 +195,16 @@ async function handle(msg) {
       return ok(id, await callRest(tool, params && params.arguments));
     }
     case "resources/list": return ok(id, { resources: [] });
-    case "prompts/list": return ok(id, { prompts: [] });
+    // The ready-made requests (find work emails for a list, build a lead list, decision makers at a list of
+    // companies) are the remote server's own, so they stay the same here as in Claude's connector.
+    case "prompts/list": {
+      const answer = await remoteRpc("prompts/list", params);
+      return ok(id, answer.result && Array.isArray(answer.result.prompts) ? answer.result : { prompts: [] });
+    }
+    case "prompts/get": {
+      const answer = await remoteRpc("prompts/get", params);
+      return answer.error ? rpcError(id, answer.error.code, answer.error.message) : ok(id, answer.result);
+    }
     default: return rpcError(id, -32601, `Method not found: ${method}`);
   }
 }
