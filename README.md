@@ -153,6 +153,18 @@ Or clone the repository and run `node index.mjs` with `PEOPLESEARCH_API_KEY` set
 | `lookup_company` | Firmographics from a LinkedIn company URL | 1 credit (refunded if none) |
 | `reverse_email_lookup` | The person behind a professional email | 13 credits (refunded if no match) |
 
+## Prompts
+
+Ready-made requests the server offers beside its tools (in Claude, under PeopleSearch.im in the + menu; in Claude Desktop and Claude Code, as slash commands; the stdio bridge passes them through too):
+
+| Prompt | What you paste | What you get |
+| --- | --- | --- |
+| `find_emails_for_list` | People, one a line: name and company, or a LinkedIn URL | A table of their verified work emails |
+| `build_lead_list` | Who you want, in plain English | A lead list with LinkedIn profiles and work emails |
+| `contacts_at_companies` | Companies, one a line: website, LinkedIn page or name, and who you want at each | The founder, head of sales or any role you name at each company, with work emails; each company is checked free before anyone is unlocked |
+
+The same company-list job runs on the website without code: [peoplesearch.im/tools/company-list](https://peoplesearch.im/tools/company-list).
+
 ## Data sources, legal basis, and opt-out
 
 - **Data sources:** Professional directory data comes from **Icypeas**, a licensed B2B data provider, paired with live DNS MX and SMTP mail-server verification. Returned fields are strictly work-only business details (corporate work email address, name, job title, employer, company domain, city or country, and professional profile URL). A lookup with no match is refunded automatically.
