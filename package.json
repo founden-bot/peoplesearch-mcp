@@ -1,6 +1,6 @@
 {
   "name": "peoplesearch-mcp",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "MCP server for PeopleSearch.im: verified work emails for one person or a whole list, people and company search, and LinkedIn lookups from your AI agent.",
   "mcpName": "im.peoplesearch/email-finder",
   "type": "module",
