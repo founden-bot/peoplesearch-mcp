@@ -1,6 +1,6 @@
 {
   "name": "peoplesearch-im",
-  "description": "PeopleSearch.im for Claude: B2B professional contact search, verified corporate work emails, and email deliverability verification.",
+  "description": "PeopleSearch for Claude: B2B professional contact search, verified corporate work emails, and email deliverability verification.",
   "owner": {
     "name": "PeopleSearch.im",
     "email": "hello@peoplesearch.im"
@@ -9,7 +9,7 @@
     {
       "name": "peoplesearch",
       "source": "./plugin",
-      "description": "B2B professional contact search and work-email verification for Claude, powered by PeopleSearch.im's remote MCP server."
+      "description": "B2B professional contact search and work-email verification for Claude, powered by the PeopleSearch remote MCP server."
     }
   ]
 }
