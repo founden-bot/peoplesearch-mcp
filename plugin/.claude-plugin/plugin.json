@@ -1,9 +1,9 @@
 {
   "name": "peoplesearch",
-  "description": "B2B professional contact search and work-email verification for Claude via PeopleSearch. Returns work-only fields (corporate work email, name, job title, employer, city or country, professional profile link) from licensed B2B data provider Icypeas under GDPR Art. 6(1)(f) legitimate interests, with immediate opt-out by emailing hello@peoplesearch.im.",
-  "version": "1.5.3",
+  "description": "B2B professional contact search and work-email verification for Claude via PeopleSearch. Returns work-only fields (corporate work email, name, job title, employer, city or country, professional profile link) from licensed B2B data provider Icypeas under GDPR Art. 6(1)(f) legitimate interests. Any listed professional can opt out at any time; the README explains how.",
+  "version": "1.5.4",
   "author": {
-    "name": "PeopleSearch.im",
+    "name": "PeopleSearch",
     "email": "hello@peoplesearch.im",
     "url": "https://peoplesearch.im"
   },
