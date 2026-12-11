@@ -1,15 +1,10 @@
 {
   "name": "peoplesearch",
   "description": "B2B professional contact search and work-email verification for Claude via PeopleSearch. Returns work-only fields (corporate work email, name, job title, employer, city or country, professional profile link) from licensed B2B data provider Icypeas under GDPR Art. 6(1)(f) legitimate interests. Any listed professional can opt out at any time; the README explains how.",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "author": {
-    "name": "PeopleSearch",
-    "email": "hello@peoplesearch.im",
-    "url": "https://peoplesearch.im"
+    "name": "PeopleSearch"
   },
-  "homepage": "https://peoplesearch.im/mcp/bulk-email-finder",
-  "repository": "https://github.com/founden-bot/peoplesearch-mcp",
-  "privacyPolicyUrl": "https://peoplesearch.im/legal/privacy",
   "license": "MIT",
   "keywords": ["email finder", "bulk email finder", "b2b", "people search", "email verification", "mcp"]
 }
