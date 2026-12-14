@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "im.peoplesearch/email-finder",
   "title": "PeopleSearch.im",
-  "description": "Verified work emails for a person or a whole list, plus people search and LinkedIn lookup.",
-  "version": "1.6.0",
+  "description": "24/7 live company/domain intelligence (WHOIS, DNS/SPF/DMARC, website contacts, tech stack, open jobs), verified work emails, and people search.",
+  "version": "1.7.0",
   "websiteUrl": "https://peoplesearch.im/mcp",
   "remotes": [
     {
@@ -27,7 +27,7 @@
     {
       "registryType": "npm",
       "identifier": "peoplesearch-mcp",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "transport": {
         "type": "stdio"
       },
