@@ -118,6 +118,18 @@ const TOOLS = [
     description: "Detect a company's public ATS job board (Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters) and return live open roles. 1 credit, refunded if none found.",
     inputSchema: S({ domain: str("Company domain or website, e.g. stripe.com.") }, ["domain"]),
     rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "company-jobs", input: { domain: a.domain } } }) },
+  { name: "ssl_ct_subdomains", title: "Inspect SSL certificate & CT subdomains",
+    description: "Run a live TLS handshake and read public Certificate Transparency logs (crt.sh) for issuer, expiry countdown, SANs, and subdomains. 1 credit, refunded if unreachable.",
+    inputSchema: S({ domain: str("Domain name, e.g. stripe.com.") }, ["domain"]),
+    rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "ssl-ct-lookup", input: { domain: a.domain } } }) },
+  { name: "github_org_signals", title: "Read GitHub org engineering signals",
+    description: "Inspect a company's public GitHub organization for repo count, verified badge, primary languages, followers, and 30-day shipping velocity. 1 credit, refunded if not found.",
+    inputSchema: S({ domain: str("GitHub org handle, URL, or company domain, e.g. stripe.") }, ["domain"]),
+    rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "github-org-signals", input: { domain: a.domain } } }) },
+  { name: "sec_edgar_filings", title: "Search SEC EDGAR & Form D filings",
+    description: "Search official US SEC EDGAR Form D private funding notices and 10-K / S-1 / 8-K corporate filings for a company name or domain. 1 credit, refunded if none found.",
+    inputSchema: S({ domain: str("US company name or domain, e.g. stripe.") }, ["domain"]),
+    rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "sec-edgar-filings", input: { domain: a.domain } } }) },
   { name: "check_credits", title: "Check credit balance",
     description: "Return the current credit balance for your API key. Free and read-only.",
     inputSchema: S({}, []),
@@ -205,7 +217,7 @@ async function handle(msg) {
       return ok(id, {
         protocolVersion: version,
         capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } },
-        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.7.0" },
+        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.8.0" },
         instructions: "PeopleSearch.im people-data tools. Searching is free; reveals and lookups cost credits (most 1, refunded when nothing is found). Set PEOPLESEARCH_API_KEY from https://peoplesearch.im/developers.",
       });
     }
