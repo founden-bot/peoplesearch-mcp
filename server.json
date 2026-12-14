@@ -3,7 +3,7 @@
   "name": "im.peoplesearch/email-finder",
   "title": "PeopleSearch.im",
   "description": "Live domain intel (WHOIS, DNS, website contacts, tech stack, jobs), work emails & people search.",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "websiteUrl": "https://peoplesearch.im/mcp",
   "remotes": [
     {
@@ -27,7 +27,7 @@
     {
       "registryType": "npm",
       "identifier": "peoplesearch-mcp",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "transport": {
         "type": "stdio"
       },
