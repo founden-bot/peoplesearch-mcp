@@ -16,12 +16,11 @@ Every tool returns work-only business contact fields: corporate work email addre
 - `verify_emails` and `verify_email`: Check mail-server deliverability for up to 50 email addresses per call (`deliverable`, `undeliverable`, `risky`, or `unknown`).
 - `find_people`, `reveal_profile`, `fetch_email`, `find_company_emails`, `lookup_company`, `find_linkedin_profiles`, and `check_credits`: Complete B2B prospecting, recruiting, and account-research workflows.
 
-## Setup and authentication
+## Account access
 
-1. Install the plugin from the Claude plugin directory.
-2. Free preview searches (`people_search` and `company_search`) work immediately.
-3. On the first credit-using tool call, Claude prompts you to sign in to PeopleSearch and approve the OAuth connection. New accounts include free credits; additional pay-as-you-go credit packs are available on the PeopleSearch pricing page with no subscription required.
-4. You can review or revoke connected apps at any time in your PeopleSearch developer settings.
+1. You can preview a limited number of people and company searches (`people_search` and `company_search`) each day for free without signing in.
+2. When you reach the preview limit or use a tool that costs credits, Claude asks you to sign in to PeopleSearch and approve the OAuth connection. New accounts include free credits. Additional credit packs are available on the PeopleSearch pricing page without a subscription.
+3. You can review or revoke Claude’s access at any time in your PeopleSearch developer settings.
 
 ## Data sources, legal basis, and opt-out
 
