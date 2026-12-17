@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "im.peoplesearch/email-finder",
   "title": "PeopleSearch.im",
-  "description": "Live domain intel (WHOIS, DNS, website contacts, tech stack, jobs), work emails & people search.",
-  "version": "1.8.0",
+  "description": "B2B people search, verified work emails (single or list), LinkedIn lookup & live company intel.",
+  "version": "1.9.3",
   "websiteUrl": "https://peoplesearch.im/mcp",
   "remotes": [
     {
@@ -27,7 +27,38 @@
     {
       "registryType": "npm",
       "identifier": "peoplesearch-mcp",
-      "version": "1.8.0",
+      "version": "1.9.3",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PEOPLESEARCH_API_KEY",
+          "description": "Your PeopleSearch.im API key (sk_sift_...) from https://peoplesearch.im/developers",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "pypi",
+      "identifier": "peoplesearch-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PEOPLESEARCH_API_KEY",
+          "description": "Your PeopleSearch.im API key (sk_sift_...) from https://peoplesearch.im/developers",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/founden-bot/peoplesearch-mcp:0.1.0",
       "transport": {
         "type": "stdio"
       },
