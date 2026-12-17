@@ -1,7 +1,7 @@
 {
   "name": "peoplesearch-mcp",
-  "version": "1.8.0",
-  "description": "MCP server for PeopleSearch.im: 24/7 live company/domain intelligence (WHOIS, DNS/SPF/DMARC, website contacts, tech stack, open jobs), verified work emails, and people search.",
+  "version": "1.9.3",
+  "description": "MCP server for PeopleSearch.im: B2B people search, live SMTP-verified work emails (single or bulk list), LinkedIn enrichment, and live company/domain intelligence.",
   "mcpName": "im.peoplesearch/email-finder",
   "type": "module",
   "bin": {
