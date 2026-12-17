@@ -20,7 +20,7 @@ import { createInterface } from "node:readline";
 
 const BASE = (process.env.PEOPLESEARCH_BASE_URL || "https://peoplesearch.im").replace(/\/+$/, "");
 const API_KEY = process.env.PEOPLESEARCH_API_KEY || "";
-const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
 const S = (props, required, additional = false) => ({ type: "object", properties: props, required, additionalProperties: additional });
 const str = (description) => ({ type: "string", description });
@@ -28,25 +28,25 @@ const str = (description) => ({ type: "string", description });
 /** Each tool maps its MCP arguments to a PeopleSearch.im REST call. */
 const TOOLS = [
   { name: "people_search", title: "Search people",
-    description: "Search a global professional database in plain English and get masked previews plus the true total. Free; spends no credits. Each result has a `token` for reveal_profile.",
-    inputSchema: S({ query: str("Who you are looking for, in plain English."), limit: { type: "integer", minimum: 1, maximum: 25, description: "1-25, default 10." } }, ["query"]),
-    rest: (a) => ({ method: "POST", path: "/api/v1/search", body: { query: a.query, limit: a.limit } }) },
+    description: "Search a global professional database in plain English or exact filters and get masked previews plus the true total. Free; spends no credits. Each result has a `token` for reveal_profile.",
+    inputSchema: S({ query: str("Who you are looking for, in plain English."), filters: { type: "object", description: "Optional exact filters (job_titles, companies, locations, industries, company_size_min, company_size_max)." }, limit: { type: "integer", minimum: 1, maximum: 25, description: "1-25, default 10." } }, []),
+    rest: (a) => ({ method: "POST", path: "/api/v1/search", body: { ...(a.query ? { query: a.query } : {}), ...(a.filters ? { filters: a.filters } : {}), ...(a.limit ? { limit: a.limit } : {}) } }) },
   { name: "reveal_profile", title: "Reveal a person",
     description: "Unlock one person from a people_search result by `token`. 1 credit. Set include_email to also fetch their verified work email (a second credit, refunded if none). Idempotent.",
-    inputSchema: S({ token: str("A person's token from people_search."), include_email: { type: "boolean", description: "Also fetch the verified work email. Default false." } }, ["token"]),
-    rest: (a) => ({ method: "POST", path: "/api/v1/reveal", body: { token: a.token, withEmail: a.include_email === true } }) },
+    inputSchema: S({ token: str("A person's token from people_search."), include_email: { type: "boolean", description: "Also fetch the verified work email." } }, ["token"]),
+    rest: (a) => ({ method: "POST", path: "/api/v1/reveal", body: { token: a.token, ...(a.include_email !== undefined ? { withEmail: a.include_email === true } : {}) } }) },
   { name: "find_people", title: "Find & unlock a batch of people",
-    description: "Re-run a search and unlock up to `count` full profiles in one atomic charge (1 credit each; already-owned are free). Returns each person's id for fetch_email. Can spend up to `count` credits.",
-    inputSchema: S({ query: str("Who you want, in plain English."), count: { type: "integer", minimum: 1, maximum: 100, description: "1-100, default 25." } }, ["query"]),
-    rest: (a) => ({ method: "POST", path: "/api/v1/deliver", body: { query: a.query, count: a.count || 25 } }) },
+    description: "Re-run a search and unlock up to `count` full profiles in one atomic charge (1 credit each; already-owned are free). Set include_email=true to also look up verified work emails (+1 credit each, misses refunded).",
+    inputSchema: S({ query: str("Who you want, in plain English."), filters: { type: "object", description: "Optional exact filters (job_titles, companies, locations, industries)." }, count: { type: "integer", minimum: 1, maximum: 100, description: "1-100, default 25." }, include_email: { type: "boolean", description: "Also look up verified work emails (+1 credit per found email, misses refunded)." } }, []),
+    rest: (a) => ({ method: "POST", path: "/api/v1/deliver", body: { ...(a.query ? { query: a.query } : {}), ...(a.filters ? { filters: a.filters } : {}), count: a.count || 25, ...(a.include_email !== undefined ? { withEmail: a.include_email === true } : {}) } }) },
   { name: "fetch_email", title: "Fetch a verified work email",
     description: "Look up the verified professional email for a person id from find_people/reveal_profile. 1 credit, refunded if none is found. May return emailStatus 'searching'; call again (no extra charge) to collect it.",
     inputSchema: S({ profile_id: str("A person's id from find_people or reveal_profile.") }, ["profile_id"]),
     rest: (a) => ({ method: "POST", path: "/api/v1/email", body: { id: a.profile_id } }) },
   { name: "find_work_email", title: "Find a person's work email",
     description: "Find and verify the professional (work) email of a person you can name: first name, last name and their company (its domain is most exact). 2 credits, refunded if no email is found.",
-    inputSchema: S({ first_name: str("First name."), last_name: str("Last name."), domain_or_company: str("The company's domain (most exact, e.g. stripe.com) or its name.") }, ["first_name", "last_name", "domain_or_company"]),
-    rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "work-email-finder", input: { firstname: a.first_name, lastname: a.last_name, domainOrCompany: a.domain_or_company } } }) },
+    inputSchema: S({ first_name: str("First name."), last_name: str("Last name."), company_or_domain: str("The company's domain (most exact, e.g. stripe.com) or its name."), domain_or_company: str("Alias for company_or_domain.") }, ["first_name", "last_name"]),
+    rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "work-email-finder", input: { firstname: a.first_name, lastname: a.last_name, domainOrCompany: a.company_or_domain || a.domain_or_company || "" } } }) },
   { name: "find_work_emails", title: "Find work emails for a list of people",
     description: "Find and verify the work emails of a whole list of people in one call (a lead list, candidates, attendees, a CRM export): up to 25 people, each as first name, last name and company (its domain is most exact) or as their LinkedIn profile URL. Answers every person in the order given with their email and confidence, or why none was found. 2 credits per email found by name, 3 from a LinkedIn URL; people with no email found cost nothing, and a person listed twice is looked up once.",
     inputSchema: S({ people: { type: "array", minItems: 1, maxItems: 25, description: "1-25 people, each {first_name, last_name, company_or_domain} or {linkedin_url}.",
@@ -54,11 +54,11 @@ const TOOLS = [
     // Run by the remote server's own tool (one implementation: the same lookups, charges and refunds as find_work_email).
     remote: true },
   { name: "verify_emails", title: "Verify a list of email addresses",
-    description: "Check up to 50 email addresses in one call before sending (format, the domain's mail servers, then the mailbox itself, without sending). Answers every address in order with verdict (deliverable, undeliverable, risky, unknown) and reason. 1 credit per mailbox check; malformed addresses and domains that take no email are free, unknowns refunded, a repeat checked once.",
+    description: "Check up to 50 email addresses in one call before sending (format, the domain's mail servers, then the mailbox itself, without sending). Answers every address in order with verdict (deliverable, undeliverable, risky, unknown) and reason. 1 credit per live mailbox check; malformed addresses and domains that take no email are free, and a repeat is checked once.",
     inputSchema: S({ emails: { type: "array", minItems: 1, maxItems: 50, items: { type: "string" }, description: "1-50 email addresses." } }, ["emails"]),
     remote: true },
   { name: "verify_email", title: "Verify an email address",
-    description: "Check whether an email exists and is safe to send to, without sending. 1 credit, refunded if no verdict.",
+    description: "Check whether an email exists and is safe to send to, without sending. 1 credit per live mailbox check.",
     inputSchema: S({ email: str("The email to verify.") }, ["email"]),
     rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "email-verifier", input: { email: a.email } } }) },
   { name: "find_company_emails", title: "Find a company's emails",
@@ -75,9 +75,9 @@ const TOOLS = [
       items: S({ first_name: str("First name (a full name also works when last_name is empty)."), last_name: str("Last name."), company_or_domain: str("Their company's name or website."), job_title: str("Their job title, which tells apart people who share a name.") }, []) } }, ["people"]),
     remote: true },
   { name: "find_linkedin_profile", title: "Find a LinkedIn profile",
-    description: "Find a person's LinkedIn URL from their name; add company/domain to disambiguate. 2 credits, refunded if no confident match.",
-    inputSchema: S({ first_name: str("First name."), last_name: str("Last name."), company_or_domain: str("Optional company name or domain.") }, ["first_name", "last_name"]),
-    rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "linkedin-profile-finder", input: { firstname: a.first_name, lastname: a.last_name, companyOrDomain: a.company_or_domain || "" } } }) },
+    description: "Find a person's LinkedIn URL from their name; add company/domain or job_title to disambiguate. 2 credits, refunded if no confident match.",
+    inputSchema: S({ first_name: str("First name."), last_name: str("Last name."), company_or_domain: str("Optional company name or domain."), job_title: str("Optional current job title.") }, ["first_name", "last_name"]),
+    rest: (a) => ({ method: "POST", path: "/api/v1/tools", body: { tool: "linkedin-profile-finder", input: { firstname: a.first_name, lastname: a.last_name, companyOrDomain: a.company_or_domain || "", ...(a.job_title ? { jobTitle: a.job_title } : {}) } } }) },
   { name: "lookup_linkedin_profile", title: "Look up a LinkedIn profile",
     description: "Turn a LinkedIn profile URL into structured data. 2 credits, refunded if it cannot be retrieved.",
     inputSchema: S({ linkedin_url: str("A LinkedIn profile URL.") }, ["linkedin_url"]),
@@ -161,10 +161,12 @@ async function callRest(tool, args) {
     return { content: [{ type: "text", text: `Request to PeopleSearch.im failed: ${e && e.message ? e.message : "network error"}.` }], isError: true };
   }
   const failed = !res.ok || (data && data.ok === false);
+  const topUpUrl = data && data.topUp && typeof data.topUp.buyUrl === "string" ? data.topUp.buyUrl : null;
   const lead = failed
     ? (res.status === 401 ? "Unauthorized: check PEOPLESEARCH_API_KEY."
-      : res.status === 402 ? "Out of credits: top up at https://peoplesearch.im/pricing."
-      : (data && data.message) || `Request failed (HTTP ${res.status}).`)
+      : res.status === 402
+        ? `${(data && data.message) || "Out of credits."} Top up in 1 click: ${topUpUrl || "https://peoplesearch.im/pricing"}`
+        : (data && data.message) || `Request failed (HTTP ${res.status}).`)
     : `${tool.title} result:`;
   return {
     content: [{ type: "text", text: `${lead}\n${JSON.stringify(data, null, 2)}` }],
@@ -216,8 +218,8 @@ async function handle(msg) {
       const version = PROTOCOL_VERSIONS.includes(requested) ? requested : PROTOCOL_VERSIONS[0];
       return ok(id, {
         protocolVersion: version,
-        capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } },
-        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.8.0" },
+        capabilities: { tools: { listChanged: false }, prompts: { listChanged: false }, resources: { listChanged: false } },
+        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.9.3" },
         instructions: "PeopleSearch.im people-data tools. Searching is free; reveals and lookups cost credits (most 1, refunded when nothing is found). Set PEOPLESEARCH_API_KEY from https://peoplesearch.im/developers.",
       });
     }
@@ -230,7 +232,14 @@ async function handle(msg) {
       if (!tool) return rpcError(id, -32602, `Unknown tool: ${name || "(none)"}`);
       return ok(id, await callRest(tool, params && params.arguments));
     }
-    case "resources/list": return ok(id, { resources: [] });
+    case "resources/list": {
+      const answer = await remoteRpc("resources/list", params);
+      return ok(id, answer.result && Array.isArray(answer.result.resources) ? answer.result : { resources: [] });
+    }
+    case "resources/read": {
+      const answer = await remoteRpc("resources/read", params);
+      return answer.error ? rpcError(id, answer.error.code, answer.error.message) : ok(id, answer.result);
+    }
     // The ready-made requests (find work emails for a list, build a lead list, decision makers at a list of
     // companies) are the remote server's own, so they stay the same here as in Claude's connector.
     case "prompts/list": {
