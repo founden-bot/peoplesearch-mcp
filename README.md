@@ -144,14 +144,23 @@ Or clone the repository and run `node index.mjs` with `PEOPLESEARCH_API_KEY` set
 | `find_work_email` | A named person's verified work email from their name and company | 2 credits (refunded if none) |
 | `find_work_emails` | Verified work emails for a list of up to 25 people (names and companies, or LinkedIn URLs) in one call | 2 credits per email found (3 from a LinkedIn URL); none found costs nothing |
 | `find_email_from_linkedin` | The verified work email behind a LinkedIn profile URL | 3 credits (refunded if none) |
-| `verify_emails` | Check a list of up to 50 addresses in one call | 1 credit per mailbox checked (free for malformed or no-mail domains, unknowns refunded) |
-| `verify_email` | Check whether an address exists and is safe to send to | 1 credit (refunded if no verdict) |
+| `verify_emails` | Check a list of up to 50 addresses in one call | 1 credit per live mailbox checked (free for malformed or no-mail domains) |
+| `verify_email` | Check whether an address exists and is safe to send to | 1 credit per live mailbox check |
 | `find_company_emails` | Role-based addresses (sales@, support@...) for a company | 2 credits (refunded if none) |
 | `find_linkedin_profile` | A person's LinkedIn URL from their name | 2 credits (refunded if no match) |
 | `find_linkedin_profiles` | LinkedIn profiles for a list of up to 25 names (with companies or job titles where known) in one call | 2 credits per profile found; no match costs nothing |
 | `lookup_linkedin_profile` | Structured data from a LinkedIn profile URL | 2 credits (refunded if none) |
 | `lookup_company` | Firmographics from a LinkedIn company URL | 1 credit (refunded if none) |
 | `reverse_email_lookup` | The person behind a professional email | 13 credits (refunded if no match) |
+| `domain_intel` | All-in-one live public-web domain intelligence (contacts, socials, tech stack, WHOIS, DNS, ATS jobs) | 1 credit (refunded if unreachable) |
+| `domain_whois` | Authoritative RDAP/WHOIS registrar, domain age, expiry, nameservers | 1 credit (refunded if unregistered) |
+| `website_contacts` | Live public emails, phones, socials, and team LinkedIn links | 1 credit (refunded if none found) |
+| `tech_stack` | Detect CMS, frameworks, analytics, CRM, payments, and CDN | 1 credit (refunded if none found) |
+| `email_provider_audit` | Inspect MX, SPF, and DMARC security posture | 1 credit |
+| `company_jobs` | Find live open ATS job postings (Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters) | 1 credit (refunded if none found) |
+| `ssl_ct_subdomains` | Live TLS certificate and Certificate Transparency subdomains | 1 credit (refunded if unreachable) |
+| `github_org_signals` | GitHub org repos, primary languages, followers, and 30-day velocity | 1 credit (refunded if not found) |
+| `sec_edgar_filings` | US SEC EDGAR Form D funding notices and corporate filings | 1 credit (refunded if none found) |
 
 ## Prompts
 
@@ -182,7 +191,13 @@ Autonomous agents and scripts can call PeopleSearch.im per request with no signu
 | `POST https://peoplesearch.im/api/pay/linkedin-email` | Verified work email from a LinkedIn profile URL | $0.05 |
 | `POST https://peoplesearch.im/api/pay/linkedin-profile` | Find or enrich a structured LinkedIn profile | $0.05 |
 | `POST https://peoplesearch.im/api/pay/company-lookup` | Firmographics from a LinkedIn company URL | $0.02 |
-| `POST https://peoplesearch.im/api/pay/email-verify` | Live email deliverability verification | $0.01 |
+| `POST https://peoplesearch.im/api/pay/email-verify` | Live email deliverability verification | $0.02 |
+| `POST https://peoplesearch.im/api/pay/company-intel` | All-in-one live company domain intelligence (contacts, tech, WHOIS, DNS, ATS jobs) | $0.02 |
+| `POST https://peoplesearch.im/api/pay/website-contacts` | Extract public website emails, phones, and socials | $0.01 |
+| `POST https://peoplesearch.im/api/pay/tech-stack` | Detect website tech stack and infrastructure | $0.01 |
+| `POST https://peoplesearch.im/api/pay/company-jobs` | Find live open ATS job postings | $0.01 |
+| `POST https://peoplesearch.im/api/pay/github-signals` | Inspect GitHub organization engineering signals | $0.01 |
+| `POST https://peoplesearch.im/api/pay/ssl-ct` | Inspect SSL certificate and CT log subdomains | $0.01 |
 
 Discovery: `https://peoplesearch.im/.well-known/x402` and `https://peoplesearch.im/openapi.json` (includes `x-payment-info` and Bazaar schemas). Independently benchmarked at **92/100 accuracy** by Datacircle (#1 among plain-English people search APIs).
 
