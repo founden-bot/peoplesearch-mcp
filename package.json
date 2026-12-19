@@ -1,6 +1,6 @@
 {
   "name": "peoplesearch-mcp",
-  "version": "1.9.3",
+  "version": "1.9.4",
   "description": "MCP server for PeopleSearch.im: B2B people search, live SMTP-verified work emails (single or bulk list), LinkedIn enrichment, and live company/domain intelligence.",
   "mcpName": "im.peoplesearch/email-finder",
   "type": "module",
@@ -10,6 +10,9 @@
   "files": [
     "index.mjs",
     "server.json",
+    "gemini-extension.json",
+    "GEMINI.md",
+    "SECURITY.md",
     "README.md",
     "LICENSE"
   ],
@@ -30,12 +33,19 @@
     "ai-agent",
     "claude",
     "claude-code",
+    "perplexity",
+    "gemini-cli",
+    "codex",
+    "vscode",
     "cursor",
+    "n8n",
     "linkedin",
     "proxycurl",
     "x402",
     "mpp",
-    "agent-skills"
+    "agent-skills",
+    "skills-sh",
+    "context7"
   ],
   "homepage": "https://peoplesearch.im/mcp",
   "repository": {
