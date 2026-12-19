@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "PeopleSearch.im MCP Server & API",
+  "description": "Remote Streamable HTTP MCP server (https://peoplesearch.im/api/mcp), stdio bridge (npx peoplesearch-mcp), Gemini CLI extension, Claude Code plugin, Agent Skills, and HTTP 402 (x402/MPP) pay-per-call API for B2B people search, live SMTP-verified work emails, LinkedIn enrichment, and live company/domain intelligence.",
+  "folders": [
+    "skills",
+    "plugin"
+  ],
+  "excludeFiles": [
+    "LICENSE"
+  ],
+  "rules": [
+    "Always connect remote MCP clients to https://peoplesearch.im/api/mcp (OAuth 2.1 or Bearer sk_sift_... API key) or use local stdio via npx -y peoplesearch-mcp.",
+    "Always use batch tools (find_work_emails up to 25/call, find_linkedin_profiles up to 25/call, verify_emails up to 50/call) for lists instead of single-record loops.",
+    "Searching people_search and company_search is free; empty paid lookups are refunded automatically; credit packs start at $5 (100 credits, no subscription) at https://peoplesearch.im/pricing?pack=starter.",
+    "For zero-account autonomous agent calls with USDC, use the 16 HTTP 402 endpoints at https://peoplesearch.im/api/pay/* discovered via https://peoplesearch.im/.well-known/x402."
+  ]
+}
