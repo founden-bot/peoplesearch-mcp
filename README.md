@@ -10,11 +10,12 @@ export into the chat and `find_work_emails` answers up to 25 people per call), p
 reverse email lookup, LinkedIn lookups, and company lookups. Searching is free; lookups are refunded
 automatically when nothing is found.
 
-Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io) as `im.peoplesearch/email-finder` and on [Glama](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp).
+Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io) as `im.peoplesearch/email-finder`, the [Claude Plugin Directory](https://claude.ai/plugins/id/2b4a1146-dc3a-4763-9255-5293552d882d%40anthropic-plugin-directory?via=directory), the [Gemini CLI Extensions Gallery](https://geminicli.com/extensions/), [LobeHub MCP](https://lobehub.com/mcp/founden-bot-peoplesearch-mcp), and [Glama](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp).
 
 [![PeopleSearch.im MCP server](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp/badge.svg)](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp)
+[![skills.sh](https://skills.sh/b/founden-bot/peoplesearch-mcp)](https://skills.sh/founden-bot/peoplesearch-mcp)
 
-Browse all 17 tools, check the server quality score, or test the server online using [MCP Inspector](https://glama.ai/mcp/inspector) from the [Glama MCP server listing](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp).
+Browse all 26 tools, check the server quality score, or test the server online using [MCP Inspector](https://glama.ai/mcp/inspector) from the [Glama MCP server listing](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp).
 
 ## Connect (remote server, recommended)
 
@@ -29,27 +30,33 @@ tool that spends credits, it asks you to sign in and approve the connection (OAu
 copy. Your first search is free, then one-time credit packs from $5 (never expire) or monthly rollover
 plans from $19/mo (unused credits roll over, cancel anytime).
 
-**ChatGPT:** install the PeopleSearch.im app from ChatGPT's app directory, or add the URL above as a custom
-connector (choose OAuth).
+**Claude (Web, Desktop & Claude Code):** install the verified [PeopleSearch plugin](https://claude.ai/plugins/id/2b4a1146-dc3a-4763-9255-5293552d882d%40anthropic-plugin-directory?via=directory) from the Claude Plugin Directory, or add `https://peoplesearch.im/api/mcp` under Settings > Connectors.
 
-**Claude:** add the URL above as a custom connector (Settings > Connectors).
+**Perplexity (Desktop, Comet & Agent API):** add `https://peoplesearch.im/api/mcp` as a Custom MCP Connector (Streamable HTTP) in Settings > Connectors or your Perplexity Project Connectors, with OAuth or `Authorization: Bearer sk_sift_...`.
 
-**Gemini CLI:** install the extension, which adds the server and the instructions for working through a list:
+**Gemini CLI:** install the official extension listed in the [Gemini CLI Extensions Gallery](https://geminicli.com/extensions/), which adds all 26 MCP tools and batch instructions:
 
-```
+```bash
 gemini extensions install https://github.com/founden-bot/peoplesearch-mcp
 ```
 
 Then run `/mcp auth peoplesearch` once to sign in when a tool asks for an account.
 
-**Claude Code:** install the plugin, which adds the server and a skill for working through a whole list of people
-or addresses (a CSV, a CRM export, pasted rows):
+**ChatGPT:** install the PeopleSearch.im app from ChatGPT's app directory, or add the URL above as a custom connector (choose OAuth).
 
-```
+**Claude Code:** install the plugin, which adds the server and a skill for working through a whole list of people or addresses (a CSV, a CRM export, pasted rows):
+
+```bash
 /plugin install peoplesearch --marketplace founden-bot/peoplesearch-mcp
 ```
 
-**Agent Skills (Claude Code, Cursor, Codex, Windsurf, Cline, Gemini CLI):** install all three skills (`people-search`, `work-email-finder`, `find-emails-for-a-list`) in one command:
+**Codex CLI:**
+
+```bash
+codex mcp add peoplesearch --url https://peoplesearch.im/api/mcp
+```
+
+**Agent Skills (Claude Code, Cursor, Codex, Windsurf, Cline, Gemini CLI):** install all five skills (`people-search`, `work-email-finder`, `find-emails-for-a-list`, `linkedin-profile-enrichment`, `company-domain-intelligence`) in one command:
 
 ```bash
 npx skills add founden-bot/peoplesearch-mcp
@@ -198,6 +205,10 @@ Autonomous agents and scripts can call PeopleSearch.im per request with no signu
 | `POST https://peoplesearch.im/api/pay/company-jobs` | Find live open ATS job postings | $0.01 |
 | `POST https://peoplesearch.im/api/pay/github-signals` | Inspect GitHub organization engineering signals | $0.01 |
 | `POST https://peoplesearch.im/api/pay/ssl-ct` | Inspect SSL certificate and CT log subdomains | $0.01 |
+| `POST https://peoplesearch.im/api/pay/domain-whois` | Authoritative RDAP/WHOIS registrar, domain age, expiry, and nameservers | $0.01 |
+| `POST https://peoplesearch.im/api/pay/email-provider` | Live MX, SPF, and DMARC security posture audit | $0.01 |
+| `POST https://peoplesearch.im/api/pay/impressum-lookup` | DACH/EU legal Impressum contact and company registry extraction | $0.01 |
+| `POST https://peoplesearch.im/api/pay/sec-edgar-filings` | US SEC EDGAR Form D funding notices and corporate filings | $0.01 |
 
 Discovery: `https://peoplesearch.im/.well-known/x402` and `https://peoplesearch.im/openapi.json` (includes `x-payment-info` and Bazaar schemas). Independently benchmarked at **92/100 accuracy** by Datacircle (#1 among plain-English people search APIs).
 
