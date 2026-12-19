@@ -3,7 +3,7 @@
   "name": "im.peoplesearch/email-finder",
   "title": "PeopleSearch.im",
   "description": "B2B people search, verified work emails (single or list), LinkedIn lookup & live company intel.",
-  "version": "1.9.3",
+  "version": "1.9.4",
   "websiteUrl": "https://peoplesearch.im/mcp",
   "remotes": [
     {
@@ -27,7 +27,7 @@
     {
       "registryType": "npm",
       "identifier": "peoplesearch-mcp",
-      "version": "1.9.3",
+      "version": "1.9.4",
       "transport": {
         "type": "stdio"
       },
