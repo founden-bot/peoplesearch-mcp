@@ -9,12 +9,12 @@ Use this skill when the user wants to find professionals by role, company, indus
 
 ## Two ways to call PeopleSearch.im
 
-### 1. Remote MCP server (Claude, ChatGPT, Cursor, Claude Code, Codex, Windsurf)
+### 1. Remote MCP server (Claude, Perplexity, Gemini CLI, ChatGPT, Cursor, Claude Code, Codex, Windsurf)
 Endpoint: `https://peoplesearch.im/api/mcp` (Streamable HTTP, OAuth 2.1 or `Authorization: Bearer sk_sift_...`).
 - Free masked previews: `people_search`, `company_search`
 - Unlock full profiles & verified work emails: `find_people` (batch up to 100), `reveal_profile`, `fetch_email`
 - Lookup LinkedIn profiles & companies: `find_linkedin_profile`, `find_linkedin_profiles` (batch up to 25), `lookup_linkedin_profile`, `lookup_company`
-- New accounts get 10 free credits; credit packs start at $5 (no subscription). Nothing found is refunded automatically.
+- New accounts get 10 free credits; credit packs start at $5 for 100 credits (no subscription, never expire) at https://peoplesearch.im/pricing?pack=starter. Nothing found is refunded automatically.
 
 ### 2. Zero-account pay-per-call HTTP 402 API (x402 on Base USDC & MPP on Tempo USDC.e)
 For autonomous agents with a USDC wallet (no signup or API key needed):
