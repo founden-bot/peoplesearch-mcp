@@ -219,7 +219,7 @@ async function handle(msg) {
       return ok(id, {
         protocolVersion: version,
         capabilities: { tools: { listChanged: false }, prompts: { listChanged: false }, resources: { listChanged: false } },
-        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.9.3" },
+        serverInfo: { name: "peoplesearch.im", title: "PeopleSearch.im", version: "1.9.4" },
         instructions: "PeopleSearch.im people-data tools. Searching is free; reveals and lookups cost credits (most 1, refunded when nothing is found). Set PEOPLESEARCH_API_KEY from https://peoplesearch.im/developers.",
       });
     }
