@@ -10,6 +10,8 @@ export into the chat and `find_work_emails` answers up to 25 people per call), p
 reverse email lookup, LinkedIn lookups, and company lookups. Searching is free; lookups are refunded
 automatically when nothing is found.
 
+Want to run a quick search in a browser first? Try the [Company Employee Finder](https://peoplesearch.im/tools/company-employee-finder) (free previews, no login) or check verified [Company Email Formats](https://peoplesearch.im/tools/email-format).
+
 Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io) as `im.peoplesearch/email-finder`, the [Claude Plugin Directory](https://claude.ai/plugins/id/2b4a1146-dc3a-4763-9255-5293552d882d%40anthropic-plugin-directory?via=directory), the [Gemini CLI Extensions Gallery](https://geminicli.com/extensions/), [LobeHub MCP](https://lobehub.com/mcp/founden-bot-peoplesearch-mcp), and [Glama](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp).
 
 [![PeopleSearch.im MCP server](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp/badge.svg)](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp)
