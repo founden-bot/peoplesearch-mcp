@@ -39,4 +39,4 @@ For account research, outbound qualification, or technographic filtering on any 
 
 ## If a tool asks for an account
 
-The first paid call prompts sign-in: run `/mcp auth peoplesearch` and approve the connection. New accounts get 10 free credits; one-time credit packs start at $5 at https://peoplesearch.im/pricing?pack=starter (never expire, no subscription). Autonomous agents with a USDC wallet can also call 16 pay-per-call HTTP 402 endpoints (`https://peoplesearch.im/.well-known/x402`) with no account. Anyone can remove their profile at https://peoplesearch.im/opt-out.
+The first paid call prompts sign-in: run `/mcp auth peoplesearch` and approve the connection. New accounts get 10 free credits; one-time credit packs start at $5 at https://peoplesearch.im/pricing?pack=starter (valid for 12 months, no subscription). Autonomous agents with a USDC wallet can also call 16 pay-per-call HTTP 402 endpoints (`https://peoplesearch.im/.well-known/x402`) with no account. Anyone can remove their profile at https://peoplesearch.im/opt-out.

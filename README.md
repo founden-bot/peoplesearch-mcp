@@ -29,7 +29,7 @@ https://peoplesearch.im/api/mcp
 
 Searching people and companies works without an account a few times a day. When your assistant needs a
 tool that spends credits, it asks you to sign in and approve the connection (OAuth), with no API key to
-copy. Your first search is free, then one-time credit packs from $5 (never expire) or monthly rollover
+copy. Your first search is free, then one-time credit packs from $5 (valid for 12 months) or monthly rollover
 plans from $19/mo (unused credits roll over, cancel anytime).
 
 **Claude (Web, Desktop & Claude Code):** install the verified [PeopleSearch plugin](https://claude.ai/plugins/id/2b4a1146-dc3a-4763-9255-5293552d882d%40anthropic-plugin-directory?via=directory) from the Claude Plugin Directory, or add `https://peoplesearch.im/api/mcp` under Settings > Connectors.
