@@ -10,14 +10,12 @@ export into the chat and `find_work_emails` answers up to 25 people per call), p
 reverse email lookup, LinkedIn lookups, and company lookups. Searching is free; lookups are refunded
 automatically when nothing is found.
 
-Want to run a quick search in a browser first? Try the [Company Employee Finder](https://peoplesearch.im/tools/company-employee-finder) (free previews, no login) or check verified [Company Email Formats](https://peoplesearch.im/tools/email-format).
-
 Listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io) as `im.peoplesearch/email-finder`, the [Claude Plugin Directory](https://claude.ai/plugins/id/2b4a1146-dc3a-4763-9255-5293552d882d%40anthropic-plugin-directory?via=directory), the [Gemini CLI Extensions Gallery](https://geminicli.com/extensions/), [LobeHub MCP](https://lobehub.com/mcp/founden-bot-peoplesearch-mcp), and [Glama](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp).
 
 [![PeopleSearch.im MCP server](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp/badge.svg)](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp)
 [![skills.sh](https://skills.sh/b/founden-bot/peoplesearch-mcp)](https://skills.sh/founden-bot/peoplesearch-mcp)
 
-Browse all 26 tools, check the server quality score, or test the server online using [MCP Inspector](https://glama.ai/mcp/inspector) from the [Glama MCP server listing](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp).
+Browse all 28 tools, check the server quality score, or test the server online using [MCP Inspector](https://glama.ai/mcp/inspector) from the [Glama MCP server listing](https://glama.ai/mcp/servers/founden-bot/peoplesearch-mcp).
 
 ## Connect (remote server, recommended)
 
@@ -30,13 +28,13 @@ https://peoplesearch.im/api/mcp
 Searching people and companies works without an account a few times a day. When your assistant needs a
 tool that spends credits, it asks you to sign in and approve the connection (OAuth), with no API key to
 copy. Your first search is free, then one-time credit packs from $5 (valid for 12 months) or monthly rollover
-plans from $19/mo (unused credits roll over, cancel anytime).
+plans from $19/mo (unused credits roll over for up to 12 months, cancel anytime).
 
 **Claude (Web, Desktop & Claude Code):** install the verified [PeopleSearch plugin](https://claude.ai/plugins/id/2b4a1146-dc3a-4763-9255-5293552d882d%40anthropic-plugin-directory?via=directory) from the Claude Plugin Directory, or add `https://peoplesearch.im/api/mcp` under Settings > Connectors.
 
 **Perplexity (Desktop, Comet & Agent API):** add `https://peoplesearch.im/api/mcp` as a Custom MCP Connector (Streamable HTTP) in Settings > Connectors or your Perplexity Project Connectors, with OAuth or `Authorization: Bearer sk_sift_...`.
 
-**Gemini CLI:** install the official extension listed in the [Gemini CLI Extensions Gallery](https://geminicli.com/extensions/), which adds all 26 MCP tools and batch instructions:
+**Gemini CLI:** install the official extension listed in the [Gemini CLI Extensions Gallery](https://geminicli.com/extensions/), which adds all 28 MCP tools and batch instructions:
 
 ```bash
 gemini extensions install https://github.com/founden-bot/peoplesearch-mcp
@@ -148,7 +146,9 @@ Or clone the repository and run `node index.mjs` with `PEOPLESEARCH_API_KEY` set
 | `company_search` | Search companies by description, website or name | free |
 | `check_credits` | Your credit balance | free |
 | `reveal_profile` | Unlock one person from a search result | 1 credit (+1 for the email) |
-| `find_people` | Search and unlock a batch of people in one charge | 1 credit per person unlocked |
+| `find_people` | Search and unlock a batch of people in one charge (supports `new_only: true` for recurring lists) | 1 credit per person unlocked |
+| `find_people_at_companies` | Find the same role across up to 25 target companies in one call, with optional verified work emails | 1 credit per new person (+1 per email found; misses free) |
+| `find_hiring_manager` | Identify the most likely hiring manager for an open job posting, with confidence and outreach draft | free preview |
 | `fetch_email` | Verified work email for an unlocked person | 1 credit (refunded if none) |
 | `find_work_email` | A named person's verified work email from their name and company | 2 credits (refunded if none) |
 | `find_work_emails` | Verified work emails for a list of up to 25 people (names and companies, or LinkedIn URLs) in one call | 2 credits per email found (3 from a LinkedIn URL); none found costs nothing |
