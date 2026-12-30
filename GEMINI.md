@@ -20,9 +20,13 @@ Call `find_linkedin_profiles` with up to 25 people per call, each as `{first_nam
 
 Call `verify_emails` with up to 50 addresses per call (1 credit per live mailbox checked; malformed or dead domains are free). Report each address's `verdict` (`deliverable`, `undeliverable`, `risky`, `unknown`) and write deliverable rows to a clean CSV when asked.
 
+## A list of companies to the right people (account-based prospecting)
+
+When the user supplies a list of target companies (websites, LinkedIn company pages, or company names) and wants the same role at each ("VP of Sales or Founder", "Head of Recruiting"), call `find_people_at_companies` with up to 25 companies per call, `who`, `per_company`, and `include_email: true`. Split longer lists into chunks of 25. Companies where nobody matches cost nothing, and already-owned people are free.
+
 ## Finding people first (plain-English prospecting and recruiting)
 
-When the user describes a target audience ("Heads of Sales at Series B SaaS companies in London", "Principal ML engineers in Berlin"), run `people_search` (free) to verify the match count and preview sample roles, agree on how many to unlock, then call `find_people` with the same `filters`, `count`, and `include_email: true`.
+When the user describes a target audience ("Heads of Sales at Series B SaaS companies in London", "Principal ML engineers in Berlin"), run `people_search` (free) to verify the match count and preview sample roles, agree on how many to unlock, then call `find_people` with the same `filters`, `count`, `include_email: true`, and `new_only: true` when building follow-on batches.
 
 ## Live company and domain intelligence (1 credit per tool, zero external provider delay)
 
