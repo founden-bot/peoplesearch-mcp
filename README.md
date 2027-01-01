@@ -27,7 +27,7 @@ https://peoplesearch.im/api/mcp
 
 Searching people and companies works without an account a few times a day. When your assistant needs a
 tool that spends credits, it asks you to sign in and approve the connection (OAuth), with no API key to
-copy. Your first search is free, then one-time credit packs from $5 (valid for 12 months) or monthly rollover
+copy. Your first search is free, then one-time credit packs from $5 to $499 Volume Team (19,000 credits, valid for 12 months, optional threshold Auto-Top-Up on $19 to $499) or monthly rollover
 plans from $19/mo (unused credits roll over for up to 12 months, cancel anytime).
 
 **Claude (Web, Desktop & Claude Code):** install the verified [PeopleSearch plugin](https://claude.ai/plugins/id/2b4a1146-dc3a-4763-9255-5293552d882d%40anthropic-plugin-directory?via=directory) from the Claude Plugin Directory, or add `https://peoplesearch.im/api/mcp` under Settings > Connectors.
@@ -182,6 +182,16 @@ Ready-made requests the server offers beside its tools (in Claude, under PeopleS
 | `contacts_at_companies` | Companies, one a line: website, LinkedIn page or name, and who you want at each | The founder, head of sales or any role you name at each company, with work emails; each company is checked free before anyone is unlocked |
 
 The same company-list job runs on the website without code: [peoplesearch.im/tools/company-list](https://peoplesearch.im/tools/company-list).
+
+- `source_candidates_recruiting`: Source passive candidates for an open role with LinkedIn profiles and verified work emails (independent recruiters and search firms).
+- `find_research_experts`: Find current or former operators and executives for market research, journalism, or VC/PE diligence interviews.
+
+## High-Volume Packs ($5 to $499), Auto-Top-Up & Teams
+
+- **One-time prepaid packs (valid for 12 months, $0 seat fees):** Trial **$5** (100 cr; 150 cr with week-1 +50% Welcome bonus), Starter **$19** (500 cr), Scale **$50** (1,800 cr), Agency **$150** (5,600 cr), Enterprise Bulk **$299** (11,000 cr), and Volume Team **$499** (19,000 cr, $0.026/cr).
+- **Threshold Auto-Top-Up:** Opt in on any $19 to $499 pack so your balance refills automatically at 50 credits (configurable threshold 5 to 10,000 cr and monthly cap up to $20,000/mo, off anytime).
+- **Verified-only CSV deliverability & zero duplicate spend:** Separate mail-server-confirmed (`Verified`) addresses from uncertain rows, refund unfound emails automatically, skip previously unlocked people (`newOnly` / `new_only`), and download instant Stripe PDF team invoices.
+- **Built for recruiters, outbound sales teams, researchers, and AI-agent developers:** Estimate shared team credit pools at <https://peoplesearch.im/teams?utm_source=github&utm_medium=readme>, or read the [2027 pay-as-you-go contact lookup guide](https://peoplesearch.im/blog/pay-as-you-go-b2b-contact-lookup-without-annual-contracts-2027?utm_source=github&utm_medium=readme).
 
 ## Data sources, legal basis, and opt-out
 
