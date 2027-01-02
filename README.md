@@ -247,3 +247,13 @@ Measured across **1,000 external production searches** and **953 completed exter
 - **Live verified work-email hit rate:** **53.4%** overall (**61.1%** Recruiting/HR/Talent, **60.0%** C-Suite/Founders, **55.0%** Finance/Ops/Legal)
 - **Zero risk on misses:** **100%** automatic 1-credit refund whenever no verified work email is found (**71,035 refunds** issued all-time)
 - **Q1 2027 Monthly Rollover Plans (20% off Month 1 through Jan 15):** Starter **$15.20 mo 1** ($19/mo, 600 cr), **Growth $39.20 mo 1** ($49/mo, 1,800 cr/mo, rolls over 12 months), Agency **$119.20 mo 1** ($149/mo, 6,000 cr/mo), or one-time packs from **$5 Trial (150 cr with +50% first-pack welcome bonus)** at [peoplesearch.im/pricing](https://peoplesearch.im/pricing).
+
+## Run Worked Q1 2027 Examples in One Click (Google Colab, Free Keyless Previews)
+
+Launch directly in your browser (Part 1 runs with zero account and zero API key):
+
+- **Q1 Recruiting & Hiring Manager Sprint:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_recruiting_hiring_manager_sprint.ipynb) (`find_hiring_manager`, `deliver_people(..., new_only=True)`, CSV export)
+- **25-Domain B2B Company-List Enrichment:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_b2b_company_list_enrichment.ipynb) (`POST /api/v1/companies/people`, 0 credits on empty companies, CSV export)
+- **Claude, Gemini & Perplexity MCP Agent:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_claude_gemini_perplexity_mcp_agent.ipynb) (Anthropic Claude tool schemas, Google ADK, Perplexity & Remote MCP `https://peoplesearch.im/api/mcp`)
+
+**Q1 2027 Billing & Procurement:** Start with 10 free credits, a **$5 Trial pack (150 credits w/ +50% welcome bonus)**, **Growth Monthly Rollover ($39.20 Month 1 through Jan 15, then $49/mo for 1,800 rollover credits, cancel in 1 click)** at [peoplesearch.im/pricing?billing=monthly](https://peoplesearch.im/pricing?billing=monthly), or metered hourly enterprise billing (**$0.04/credit**, AWS Standard Contract) on [AWS Marketplace](https://peoplesearch.im/developers/aws-marketplace). Audited Q1 2027 accuracy dataset: [DOI 10.5281/zenodo.25889070](https://zenodo.org/records/25889070).
