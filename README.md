@@ -257,3 +257,12 @@ Launch directly in your browser (Part 1 runs with zero account and zero API key)
 - **Claude, Gemini & Perplexity MCP Agent:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_claude_gemini_perplexity_mcp_agent.ipynb) (Anthropic Claude tool schemas, Google ADK, Perplexity & Remote MCP `https://peoplesearch.im/api/mcp`)
 
 **Q1 2027 Billing & Procurement:** Start with 10 free credits, a **$5 Trial pack (150 credits w/ +50% welcome bonus)**, **Growth Monthly Rollover ($39.20 Month 1 through Jan 15, then $49/mo for 1,800 rollover credits, cancel in 1 click)** at [peoplesearch.im/pricing?billing=monthly](https://peoplesearch.im/pricing?billing=monthly), or metered hourly enterprise billing (**$0.04/credit**, AWS Standard Contract) on [AWS Marketplace](https://peoplesearch.im/developers/aws-marketplace). Audited Q1 2027 accuracy dataset: [DOI 10.5281/zenodo.25889070](https://zenodo.org/records/25889070).
+
+## Claude, Perplexity, Gemini & TypeScript Ecosystem
+
+- **Claude Code Skill, Gemini CLI Extension & Perplexity Sonar Kit:** https://github.com/founden-bot/peoplesearch-claude-gemini-perplexity-kit
+- **Vercel AI SDK (Claude / Gemini / Perplexity):** `npm install peoplesearch-ai-sdk@2.2.0`
+- **Mastra AI Agents:** `npm install mastra-peoplesearch@1.0.0`
+- **Windmill Workflows:** `npm install windmill-peoplesearch@1.0.0`
+- **Proxycurl Drop-in Replacement:** `npm install peoplesearch-proxycurl-shim@1.2.0`
+- **Q1 2027 Verified Accuracy Dataset (DOI):** https://doi.org/10.5281/zenodo.25889070
