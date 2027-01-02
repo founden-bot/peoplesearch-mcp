@@ -44,3 +44,9 @@ For account research, outbound qualification, or technographic filtering on any 
 ## If a tool asks for an account
 
 The first paid call prompts sign-in: run `/mcp auth peoplesearch` and approve the connection. New accounts get 10 free credits; one-time credit packs start at $5 at https://peoplesearch.im/pricing?pack=starter (valid for 12 months, no subscription). Autonomous agents with a USDC wallet can also call 16 pay-per-call HTTP 402 endpoints (`https://peoplesearch.im/.well-known/x402`) with no account. Anyone can remove their profile at https://peoplesearch.im/opt-out.
+
+## Q1 2027 Recruiting, Outbound & Pricing Notes
+
+- **Q1 Recruiting & Hiring Managers**: When asked to find who is hiring for an open role or source candidates at a company, call `company_jobs` for live Greenhouse/Lever/Ashby openings and `find_hiring_manager` (free preview, then reveal with verified work email; measured 61.1% Recruiting/HR verified email hit rate). Standalone CLI: `npx peoplesearch-recruiting@1.0.1`.
+- **Clay & Outbound Sequencer Waterfalls**: For multi-company prospecting lists, call `find_people_at_companies` with `newOnly: true` (skips already-unlocked contacts) and `find_work_emails` in batches of 25. For Instantly, Smartlead, Lemlist, or Clay CSV exports: `npx clay-peoplesearch@1.0.1`.
+- **Pricing & Guides**: Dedicated Gemini CLI & Google ADK guide at https://peoplesearch.im/mcp/gemini. New accounts include 10 free credits. First-week packs include a +50% Welcome bonus ($5 Trial = 150 credits, valid 12 months), and Monthly Rollover Plans save 20% on Month 1 through Jan 16, 2027 (Starter $15.20 mo 1, Growth $39.20 mo 1, $0 seat fees, unfound emails auto-refunded): https://peoplesearch.im/pricing.
