@@ -237,3 +237,13 @@ Discovery: `https://peoplesearch.im/.well-known/x402` and `https://peoplesearch.
 ## License
 
 [MIT](LICENSE)
+
+
+## Live Q1 2027 Accuracy Benchmark (Measured Production Traffic)
+
+Measured across **1,000 external production searches** and **953 completed external work-email lookups** (rolling 30-day window ending 2 Jan 2027, internal accounts excluded; full CSV/JSON data and recruiter/investigator/researcher playbooks in [founden-bot/peoplesearch-workflows/accuracy-benchmark-q1-2027](https://github.com/founden-bot/peoplesearch-workflows/tree/main/accuracy-benchmark-q1-2027)):
+
+- **Plain-English search match rate:** **85.7%** overall (**89.0%** industry+geo+role, **88.0%** company+role, **80.1%** person-name)
+- **Live verified work-email hit rate:** **53.4%** overall (**61.1%** Recruiting/HR/Talent, **60.0%** C-Suite/Founders, **55.0%** Finance/Ops/Legal)
+- **Zero risk on misses:** **100%** automatic 1-credit refund whenever no verified work email is found (**71,035 refunds** issued all-time)
+- **Q1 2027 Monthly Rollover Plans (20% off Month 1 through Jan 15):** Starter **$15.20 mo 1** ($19/mo, 600 cr), **Growth $39.20 mo 1** ($49/mo, 1,800 cr/mo, rolls over 12 months), Agency **$119.20 mo 1** ($149/mo, 6,000 cr/mo), or one-time packs from **$5 Trial (150 cr with +50% first-pack welcome bonus)** at [peoplesearch.im/pricing](https://peoplesearch.im/pricing).
