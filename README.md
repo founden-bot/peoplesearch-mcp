@@ -266,3 +266,9 @@ Launch directly in your browser (Part 1 runs with zero account and zero API key)
 - **Windmill Workflows:** `npm install windmill-peoplesearch@1.0.0`
 - **Proxycurl Drop-in Replacement:** `npm install peoplesearch-proxycurl-shim@1.2.0`
 - **Q1 2027 Verified Accuracy Dataset (DOI):** https://doi.org/10.5281/zenodo.25889070
+
+## Q1 2027 Non-ChatGPT Guides & Workflow CLIs
+- **Dedicated Assistant Guides**: [Claude MCP](https://peoplesearch.im/mcp/claude) · [Perplexity MCP](https://peoplesearch.im/mcp/perplexity) · [Gemini CLI & Google ADK](https://peoplesearch.im/mcp/gemini) · [Clay HTTP API](https://peoplesearch.im/developers/clay) · [Verified n8n Cloud Node](https://peoplesearch.im/developers/n8n)
+- **Q1 Recruiting & Clay Outbound CLIs (npm)**: `npx peoplesearch-recruiting@1.0.1` (Greenhouse/Lever/Ashby hiring managers & ATS CSV, 61.1% Recruiting/HR verified email hit rate) and `npx clay-peoplesearch@1.0.1` (6 Clay HTTP API recipes + Instantly/Smartlead/Lemlist Verified-only CSV waterfalls)
+- **Agent Skills (`skills.sh`)**: `npx -y skills add founden-bot/peoplesearch-claude-gemini-perplexity-kit`
+- **Verified Q1 2027 External Accuracy**: 85.7% search match rate across 1,000 external searches, 61.1% Recruiting/HR and 60.0% C-suite verified work email hit rates, 71,035 all-time misses auto-refunded (`DOI 10.5281/zenodo.25889070`).
