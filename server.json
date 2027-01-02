@@ -58,7 +58,7 @@
     },
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/founden-bot/peoplesearch-mcp:0.1.0",
+      "identifier": "ghcr.io/founden-bot/peoplesearch-mcp:0.1.1",
       "transport": {
         "type": "stdio"
       },
