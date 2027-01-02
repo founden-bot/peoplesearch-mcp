@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "PeopleSearch.im MCP Server & API",
-  "description": "Remote Streamable HTTP MCP server (https://peoplesearch.im/api/mcp), stdio bridge (npx peoplesearch-mcp), Gemini CLI extension, Claude Code plugin, Agent Skills, and HTTP 402 (x402/MPP) pay-per-call API for B2B people search, live SMTP-verified work emails, LinkedIn enrichment, and live company/domain intelligence.",
+  "description": "Remote Streamable HTTP MCP server (https://peoplesearch.im/api/mcp) for Claude, Perplexity, and Gemini CLI, stdio bridge (npx peoplesearch-mcp), Gemini CLI extension, Claude Code plugin, Agent Skills, and 16 HTTP 402 (x402/MPP) pay-per-call endpoints for B2B people search, live SMTP-verified work emails, LinkedIn enrichment, and live company/domain intelligence.",
   "folders": [
     "skills",
     "plugin"
@@ -10,9 +10,9 @@
     "LICENSE"
   ],
   "rules": [
-    "Always connect remote MCP clients to https://peoplesearch.im/api/mcp (OAuth 2.1 or Bearer sk_sift_... API key) or use local stdio via npx -y peoplesearch-mcp.",
-    "Always use batch tools (find_work_emails up to 25/call, find_linkedin_profiles up to 25/call, verify_emails up to 50/call) for lists instead of single-record loops.",
-    "Searching people_search and company_search is free; empty paid lookups are refunded automatically; credit packs start at $5 (100 credits, no subscription) at https://peoplesearch.im/pricing?pack=starter.",
-    "For zero-account autonomous agent calls with USDC, use the 16 HTTP 402 endpoints at https://peoplesearch.im/api/pay/* discovered via https://peoplesearch.im/.well-known/x402."
+    "Always connect remote MCP clients (Claude, Perplexity, Gemini CLI, Cursor) to https://peoplesearch.im/api/mcp (OAuth 2.1 or Bearer sk_sift_... API key) or use local stdio via npx -y peoplesearch-mcp.",
+    "Always use batch tools (find_work_emails up to 25/call, find_linkedin_profiles up to 25/call, verify_emails up to 50/call) and find_new_decision_makers for Q1 recruiting and sales-ops workflows.",
+    "Searching people_search and company_search is free; unfound paid email lookups refund automatically; one-time credit packs run $5 Trial (100 cr; 150 cr w/ 7-day +50% Welcome bonus) through $499 Volume Team (19,000 cr, $0 seat fees, optional Auto-Top-Up), valid 12 months from purchase. Monthly Rollover plans ($19/$49/$149/mo) are 20% off Month 1 automatically through January 15, 2027.",
+    "For zero-account autonomous agent calls with USDC or Stripe MPP, use the 16 HTTP 402 endpoints at https://peoplesearch.im/api/pay/* discovered via https://peoplesearch.im/.well-known/x402."
   ]
 }
