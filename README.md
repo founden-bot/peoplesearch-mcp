@@ -27,7 +27,7 @@ https://peoplesearch.im/api/mcp
 
 Searching people and companies works without an account a few times a day. When your assistant needs a
 tool that spends credits, it asks you to sign in and approve the connection (OAuth), with no API key to
-copy. Your first search is free, then one-time credit packs from $5 to $499 Volume Team (19,000 credits, valid for 12 months, optional threshold Auto-Top-Up on $19 to $499) or monthly rollover
+copy. Your first search is free, then one-time credit packs from $5 (valid for 12 months) or monthly rollover
 plans from $19/mo (unused credits roll over for up to 12 months, cancel anytime).
 
 **Claude (Web, Desktop & Claude Code):** install the verified [PeopleSearch plugin](https://claude.ai/plugins/id/2b4a1146-dc3a-4763-9255-5293552d882d%40anthropic-plugin-directory?via=directory) from the Claude Plugin Directory, or add `https://peoplesearch.im/api/mcp` under Settings > Connectors.
@@ -180,18 +180,17 @@ Ready-made requests the server offers beside its tools (in Claude, under PeopleS
 | `find_emails_for_list` | People, one a line: name and company, or a LinkedIn URL | A table of their verified work emails |
 | `build_lead_list` | Who you want, in plain English | A lead list with LinkedIn profiles and work emails |
 | `contacts_at_companies` | Companies, one a line: website, LinkedIn page or name, and who you want at each | The founder, head of sales or any role you name at each company, with work emails; each company is checked free before anyone is unlocked |
+| `find_new_decision_makers` | Role, industry, and tenure window (`max_role_months`, `role_recency_mode: "new_hire"`) | Newly hired Q1 2027 decision-makers in their first 90 to 180 days with live SMTP-verified work emails |
 
 The same company-list job runs on the website without code: [peoplesearch.im/tools/company-list](https://peoplesearch.im/tools/company-list).
 
-- `source_candidates_recruiting`: Source passive candidates for an open role with LinkedIn profiles and verified work emails (independent recruiters and search firms).
-- `find_research_experts`: Find current or former operators and executives for market research, journalism, or VC/PE diligence interviews.
+## 2027 Self-Serve Credit Pricing ($0 Seat Fees)
 
-## High-Volume Packs ($5 to $499), Auto-Top-Up & Teams
+Every account starts with **10 free credits** (up to 5 people with live SMTP-verified work emails). Searching previews is free (`0` credits), and unfound email lookups refund automatically. One-time credit packs purchased from December 29, 2026 onward are valid for **12 months from purchase**; optional **Auto-Top-Up** is available on `$19` through `$499` packs.
 
-- **One-time prepaid packs (valid for 12 months, $0 seat fees):** Trial **$5** (100 cr; 150 cr with week-1 +50% Welcome bonus), Starter **$19** (500 cr), Scale **$50** (1,800 cr), Agency **$150** (5,600 cr), Enterprise Bulk **$299** (11,000 cr), and Volume Team **$499** (19,000 cr, $0.026/cr).
-- **Threshold Auto-Top-Up:** Opt in on any $19 to $499 pack so your balance refills automatically at 50 credits (configurable threshold 5 to 10,000 cr and monthly cap up to $20,000/mo, off anytime).
-- **Verified-only CSV deliverability & zero duplicate spend:** Separate mail-server-confirmed (`Verified`) addresses from uncertain rows, refund unfound emails automatically, skip previously unlocked people (`newOnly` / `new_only`), and download instant Stripe PDF team invoices.
-- **Built for recruiters, outbound sales teams, researchers, and AI-agent developers:** Estimate shared team credit pools at <https://peoplesearch.im/teams?utm_source=github&utm_medium=readme>, or read the [2027 pay-as-you-go contact lookup guide](https://peoplesearch.im/blog/pay-as-you-go-b2b-contact-lookup-without-annual-contracts-2027?utm_source=github&utm_medium=readme).
+- **One-time packs:** `$5` Trial (100 cr; 150 cr with 7-day +50% Welcome bonus), `$19` Starter (500 cr), `$50` Scale (1,800 cr), `$150` Agency (5,600 cr), `$299` Enterprise Bulk (11,000 cr), `$499` Volume Team (19,000 cr, shared team pool at [peoplesearch.im/teams](https://peoplesearch.im/teams)).
+- **Monthly Rollover (cancel anytime, 12-month rollover):** `$19/mo` Starter (600 cr), `$49/mo` Growth (1,800 cr), `$149/mo` Agency (6,000 cr) with **20% off Month 1** automatically applied at checkout through January 15, 2027 (`$15.20` / `$39.20` / `$119.20`).
+- **Playbooks & Benchmark Dataset:** [Perplexity, Claude & Gemini CLI Playbook](https://github.com/founden-bot/peoplesearch-workflows/tree/main/perplexity-claude-gemini-mcp) · [Zenodo Q1 2027 MCP & Pricing Benchmark (DOI: 10.5281/zenodo.25887307)](https://zenodo.org/records/25887307)
 
 ## Data sources, legal basis, and opt-out
 
